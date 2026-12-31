@@ -1,4 +1,11 @@
 <!-- NAV -->
+<style>
+  .nav-cta a { white-space: nowrap; }
+  @media (max-width: 600px) {
+    .nav-inner { gap: 0.75rem; padding: 0 1rem; }
+    .nav-cta .btn-ghost, .nav-cta .btn-primary { padding: 8px 12px; }
+  }
+</style>
 <nav>
   <div class="nav-inner">
     <a href="/" class="logo" style="padding: 0;">
@@ -10,7 +17,7 @@
       {% endfor %}
     </div>
     <div class="nav-cta" style="margin-left: auto;">
-      <!-- <a href="{{ content.nav.btn_login_href }}" class="btn-ghost">{{ content.nav.btn_login }}</a> -->
+      <a href="{{ content.nav.btn_login_href if (content.nav.btn_login_href or '').startswith('http') else lms_login_url }}" class="btn-ghost">{{ content.nav.btn_login or "Log In" }}</a>
       <a href="{{ content.nav.btn_signup_href }}" class="btn-primary">{{ content.nav.btn_signup }}</a>
     </div>
   </div>

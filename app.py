@@ -13,10 +13,16 @@ app = Flask(__name__)
 
 ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "admin")
 GCS_BUCKET = os.environ.get("GCS_BUCKET")
+LMS_LOGIN_URL = os.environ.get("LMS_LOGIN_URL", "https://lms.learnups.academy/login")
 CONTENT_FILE = os.path.join(os.path.dirname(__file__), "content.json")
 SEED_FILE = os.path.join(os.path.dirname(__file__), "content_seed.json")
 UPLOAD_DIR = os.path.join(os.path.dirname(__file__), "static", "uploads")
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp", "svg", "mp4", "webm", "mov", "avi", "ogv"}
+
+
+@app.context_processor
+def lms_login():
+    return {"lms_login_url": LMS_LOGIN_URL}
 
 
 def _gcs_blob():
