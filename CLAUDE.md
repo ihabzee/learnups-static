@@ -59,6 +59,6 @@ See `.env.example`:
 - `GOOGLE_CLOUD_PROJECT` — GCP project ID (required for Cloud Run deploy)
 - `GCS_BUCKET` — bucket name; if set, activates cloud storage mode
 - `ADMIN_PASSWORD` — protects `/admin` routes
-- `LMS_LOGIN_URL` — where the Log In button goes (default `https://lms.learnups.academy/login`)
+- `LMS_LOGIN_URL` — where the Log In button goes (default `https://astro.learnups.academy/login`)
 - `FLASK_DEBUG` — set to `1` for debug mode
 - `PORT` — defaults to `8080`
